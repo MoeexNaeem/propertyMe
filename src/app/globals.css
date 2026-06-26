@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+:root {
+  --brand-primary: #0f172a;   /* replace with your main brand color */
+  --brand-accent: #c1121f;    /* replace with your accent (red / gold etc) */
+  --brand-muted: #64748b;
+  --brand-bg: #f8fafc;
+  --brand-font: 'Inter', sans-serif; /* replace if needed */
+  /* Light mode: used by body + @theme (dark scheme overrides below) */
+  --background: #ffffff;
+  --foreground: #171717;
+  --form-hint: #6b7280; /* gray-500 — placeholders & empty custom selects */
+  --font-geist-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-geist-mono: ui-monospace, monospace;
+}
+
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/*
+  Typed text & placeholders:
+  Tailwind Preflight sets `color: inherit` on input/textarea/select (later in `@layer base`),
+  which pulls body’s light `--foreground` when OS dark mode is on → invisible text on white fields.
+  These rules are UNLAYERED and use !important so they always beat Preflight + inheritance.
+  Placeholders use gray-500 (#6b7280) to match empty custom dropdowns / hint labels.
+*/
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="image"]):not([type="color"]),
+textarea,
+select {
+  color: #171717 !important;
+  color-scheme: light;
+  caret-color: #171717;
+}
+
+input:disabled,
+textarea:disabled,
+select:disabled {
+  color: #525252 !important;
+  caret-color: #525252;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--form-hint) !important;
+  opacity: 1 !important;
+}
+
+input::-webkit-datetime-edit-fields-placeholder {
+  color: var(--form-hint) !important;
+  opacity: 1 !important;
+}
+
+/* Custom select triggers (parent buttons often set text-gray-900) */
+.text-form-hint {
+  color: var(--form-hint) !important;
+}
+
+input::-webkit-datetime-edit {
+  color: #171717 !important;
+}
+
+input:-webkit-autofill,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-text-fill-color: #171717 !important;
+}

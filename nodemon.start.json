@@ -1,0 +1,7 @@
+{
+  "watch": ["src", "next.config.mjs", "next.config.ts", "next.config.js", "tsconfig.json", "postcss.config.mjs", "postcss.config.js"],
+  "ext": "ts,tsx,js,jsx,mjs,cjs,json,css,mdx",
+  "ignore": ["node_modules", ".next", "out", "coverage", "**/*.test.ts", "**/*.test.tsx", "**/*.spec.ts", "**/*.spec.tsx"],
+  "delay": "300",
+  "exec": "next start -p 8080"
+}
